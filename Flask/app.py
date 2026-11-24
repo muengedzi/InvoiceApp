@@ -2137,9 +2137,6 @@ def get_recurring_invoice_queue_status():
     today = datetime.now().date()
     conn = get_db_connection()
     cursor = conn.cursor()
-    ensure_recurring_tables(cursor)
-    ensure_invoice_operational_columns(cursor)
-    conn.commit()
 
     cursor.execute("""
         SELECT COUNT(*)
